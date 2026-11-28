@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Frutiger Aero Glass New Tab",
+  "short_name": "Aero New Tab",
+  "version": "0.5.0",
+  "description": "A glossy Frutiger Aero new tab page: a choice of wallpapers, a glass search box, your most visited sites in bubbles, and clock and calendar gadgets.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "chrome_settings_overrides": {
+    "homepage": "newtab.html"
+  },
+  "permissions": [
+    "search",
+    "topSites"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "frutiger-aero-newtab@synthcity-digilabs",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

@@ -13,3 +13,5 @@ images/screenshot-*
 chrome-newtab/**
 chrome-themes/**
 firefox-theme/**
+firefox-newtab/**
+firefox-theme/**
