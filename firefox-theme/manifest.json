@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "Frutiger Aero Blue & Night",
+  "version": "0.1.0",
+  "description": "A frosted tab strip over a sky-blue toolbar in light mode, deep navy and aqua in dark mode. Styled after the Frutiger Aero theme for VS Code.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "frutiger-aero-theme@synthcity-digilabs",
+      "strict_min_version": "140.0"
+    }
+  },
+  "theme": {
+    "images": {
+      "additional_backgrounds": [
+        "images/blue-frame.png"
+      ]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": [
+        "left top"
+      ],
+      "additional_backgrounds_tiling": [
+        "repeat-x"
+      ]
+    },
+    "colors": {
+      "frame": "#c2e1f4",
+      "frame_inactive": "#d6e6ef",
+      "tab_background_text": "#0b3a55",
+      "tab_selected": "#ffffff",
+      "tab_text": "#08283b",
+      "tab_line": "#24b58c",
+      "tab_loading": "#24b58c",
+      "toolbar": "#4aa8dc",
+      "toolbar_text": "#08283b",
+      "icons": "#0b3a55",
+      "toolbar_top_separator": "#ffffffb3",
+      "toolbar_bottom_separator": "#1f7fb8",
+      "button_background_hover": "#ffffff55",
+      "button_background_active": "#ffffff88",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#08283b",
+      "toolbar_field_border": "#ffffff",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_text_focus": "#08283b",
+      "toolbar_field_border_focus": "#7ce8ff",
+      "popup": "#f6fdff",
+      "popup_text": "#08283b",
+      "popup_border": "#8ecfea",
+      "popup_highlight": "#0b6fa8",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#e7f7fd",
+      "sidebar_text": "#08283b",
+      "sidebar_border": "#9fd3ea",
+      "sidebar_highlight": "#0b6fa8",
+      "sidebar_highlight_text": "#ffffff",
+      "ntp_background": "#dbf2fc",
+      "ntp_text": "#08283b",
+      "ntp_card_background": "#ffffff"
+    }
+  },
+  "dark_theme": {
+    "images": {
+      "additional_backgrounds": [
+        "images/night-frame.png"
+      ]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": [
+        "left top"
+      ],
+      "additional_backgrounds_tiling": [
+        "repeat-x"
+      ]
+    },
+    "colors": {
+      "frame": "#155176",
+      "frame_inactive": "#123f58",
+      "tab_background_text": "#e6f7ff",
+      "tab_selected": "#0b2e42",
+      "tab_text": "#f0fbff",
+      "tab_line": "#58dcff",
+      "tab_loading": "#58dcff",
+      "toolbar": "#0d3249",
+      "toolbar_text": "#f0fbff",
+      "icons": "#8fdcff",
+      "toolbar_top_separator": "#ffffff26",
+      "toolbar_bottom_separator": "#061c2a",
+      "button_background_hover": "#8fdcff26",
+      "button_background_active": "#8fdcff40",
+      "toolbar_field": "#134a69",
+      "toolbar_field_text": "#ffffff",
+      "toolbar_field_border": "#2a6d8f",
+      "toolbar_field_focus": "#134a69",
+      "toolbar_field_text_focus": "#ffffff",
+      "toolbar_field_border_focus": "#58dcff",
+      "popup": "#0f425e",
+      "popup_text": "#f0fbff",
+      "popup_border": "#2a6d8f",
+      "popup_highlight": "#1a76a2",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#0f3b54",
+      "sidebar_text": "#f0fbff",
+      "sidebar_border": "#1d5a7e",
+      "sidebar_highlight": "#1a76a2",
+      "sidebar_highlight_text": "#ffffff",
+      "ntp_background": "#0b2e42",
+      "ntp_text": "#f0fbff",
+      "ntp_card_background": "#134a69"
+    }
+  }
+}

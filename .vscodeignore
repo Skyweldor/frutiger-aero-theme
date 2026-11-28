@@ -12,3 +12,4 @@ images/screenshot-*
 .git/**
 chrome-newtab/**
 chrome-themes/**
+firefox-theme/**

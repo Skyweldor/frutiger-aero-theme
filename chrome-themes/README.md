@@ -28,7 +28,7 @@ Other browsers built on Chromium, such as Brave and Edge, should accept the same
 
 ## Changing the colours
 
-Everything in the `blue` and `night` folders is generated from the palettes at the top of `scripts/build-chrome-themes.js`. Edit the colours there, then run this from the repository root:
+Everything in the `blue` and `night` folders is written by `scripts/build-chrome-themes.js` from the palettes in `scripts/theme-shared.js`. Each palette also has a `firefox` part, which the Firefox theme in `../firefox-theme/` uses; changing the Chrome colours doesn't change Firefox's. Edit the colours there, then run this from the repository root:
 
 ```
 node scripts/build-chrome-themes.js
