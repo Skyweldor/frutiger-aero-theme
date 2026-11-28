@@ -6,6 +6,16 @@
 const root = document.documentElement;
 const isExtension = typeof chrome !== 'undefined' && !!chrome.runtime && !!chrome.runtime.id;
 
+// This one page runs in Chrome and in Firefox. Firefox differs in three places:
+// it hands site icons over with the list of most visited sites, it has no
+// /_favicon/ address, and it can't bend the wallpaper inside bubble tiles.
+// Inside the extension Firefox is known by an API only it has; in the plain
+// preview page, where there are no extension APIs, by its user agent.
+const isFirefox = isExtension
+  ? typeof chrome.runtime.getBrowserInfo === 'function'
+  : /\bGecko\/\d/.test(navigator.userAgent);
+if (isFirefox) root.dataset.engine = 'gecko'; // newtab.css draws bubbles without the lens there
+
 // ---------------------------------------------------------------------------
 // Settings (kept in localStorage; the page works without it)
 // ---------------------------------------------------------------------------
@@ -53,6 +63,8 @@ function choose(key, value) {
 // "auto" picks Lite when the device reports little memory or few cores, or
 // when the system asks for reduced transparency. Blur is the expensive part
 // of the glass look, so Lite drops it and keeps everything else.
+// Firefox reports neither memory nor the transparency preference, so there
+// only the number of cores decides.
 function autoTier() {
   const memory = navigator.deviceMemory || 8; // GB, capped at 8 by Chrome
   const cores = navigator.hardwareConcurrency || 8;
@@ -135,6 +147,7 @@ applyWallpaper(); // before first paint, like the tier
 // like looking through a glass ball. Red carries the sideways shift, green
 // the up-down shift, and mid-grey means "no shift".
 function initLens() {
+  if (isFirefox) return; // no lens there: see --bubble-lens in newtab.css
   const target = document.getElementById('bubble-lens-map');
   if (!target) return;
   const size = 96; // the bubble's diameter in CSS pixels (see newtab.css)
@@ -212,6 +225,10 @@ function monogram(orb, name) {
 // ---------------------------------------------------------------------------
 // Site icons
 // ---------------------------------------------------------------------------
+// Chrome serves each site's icon from its /_favicon/ address. Firefox has no
+// such address: it hands the icon over with the list of sites instead, and a
+// site it has no icon for simply comes without one and gets the coloured letter.
+//
 // Two things can leave a bubble looking empty, so each icon is checked once it
 // has loaded:
 //  - Chrome has no icon stored for the site. It then returns its own plain
@@ -227,8 +244,8 @@ function faviconUrl(pageUrl) {
 }
 
 function iconUrl(site) {
-  if (site.favicon) return site.favicon; // some browsers hand icons over with the list
-  if (isExtension && site.url !== '#') return faviconUrl(site.url);
+  if (site.favicon) return site.favicon; // Firefox: the icon came with the list
+  if (isExtension && !isFirefox && site.url !== '#') return faviconUrl(site.url);
   return null;
 }
 
@@ -249,7 +266,7 @@ function iconPixels(img) {
 let defaultIconPixels;
 function chromeDefaultIcon() {
   defaultIconPixels ??= new Promise((resolve) => {
-    if (!isExtension) return resolve(null);
+    if (!isExtension || isFirefox) return resolve(null);
     const img = new Image();
     img.addEventListener('load', () => resolve(iconPixels(img)));
     img.addEventListener('error', () => resolve(null));
@@ -327,12 +344,21 @@ function makeTile(site) {
   return tile;
 }
 
+// Chrome's list takes no options. Firefox's does: this asks for each site's
+// icon too. Leaving "newtab" out keeps Firefox to plain browsing history, with
+// no pinned, sponsored or built-in tiles.
+function mostVisited() {
+  return isFirefox
+    ? chrome.topSites.get({ includeFavicon: true, limit: MAX_TILES })
+    : chrome.topSites.get();
+}
+
 async function initTiles() {
   const container = document.getElementById('tiles');
   let sites = PREVIEW_SITES;
   if (isExtension && chrome.topSites) {
     try {
-      sites = (await chrome.topSites.get()).slice(0, MAX_TILES);
+      sites = (await mostVisited()).slice(0, MAX_TILES);
     } catch {
       sites = [];
     }
@@ -442,7 +468,7 @@ function describeTier() {
       ? `Auto chose ${active} for this device.`
       : root.dataset.gfx === 'full'
         ? 'Frosted blur, glows and motion.'
-        : 'No blur or motion. Best for slower Chromebooks.';
+        : `No blur or motion. Best for slower ${isFirefox ? 'computers' : 'Chromebooks'}.`;
 }
 
 // The thumbnails are only fetched the first time the panel opens, so a new

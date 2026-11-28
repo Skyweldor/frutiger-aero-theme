@@ -50,6 +50,13 @@
   --bubble-lens: none; /* bubbles keep their rim, film and highlight; only the bending goes */
 }
 
+/* Firefox (newtab.js marks it) doesn't draw an SVG filter behind an element,
+   and when one is named it drops the rest of that line too. So bubbles there
+   get a faint blur with the same colour boost instead of the bending. */
+:root[data-engine="gecko"][data-gfx="full"] {
+  --bubble-lens: blur(1.5px) saturate(1.25) brightness(1.04);
+}
+
 * { box-sizing: border-box; }
 
 html, body { height: 100%; }
@@ -435,6 +442,13 @@ body {
   border-radius: 14px;
   /* Always dense enough to read, whichever tier is active */
   background: var(--shine), rgba(222, 245, 255, 0.82);
+}
+/* When the window is too short for the panel, Firefox draws a wide grey
+   scrollbar with arrows in it. A thin one in the panel's own colour sits
+   better on the glass. */
+:root[data-engine="gecko"] .settings {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 70, 105, 0.45) transparent;
 }
 
 /* Wallpaper picker: small thumbnails, built the first time the panel opens */

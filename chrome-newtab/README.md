@@ -4,6 +4,12 @@ A Chrome extension that replaces the New Tab page with a Frutiger Aero one: a ch
 
 This is a prototype. It is not on the Chrome Web Store yet.
 
+The same page also runs in Firefox. The Firefox add-on is in `../firefox-newtab/`, and its README lists what differs there. That folder is a copy of this one with a Firefox manifest, so after changing anything here, run this from the repository root:
+
+```
+node scripts/build-firefox-newtab.js
+```
+
 ## Try it
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -61,7 +67,7 @@ The page makes no network requests and stores only its own settings, in the brow
 ## Files
 
 - `manifest.json`: the extension manifest (Manifest V3).
-- `newtab.html`, `newtab.css`, `newtab.js`: the page.
+- `newtab.html`, `newtab.css`, `newtab.js`: the page. It checks which browser it is running in, so the same files serve Chrome and Firefox.
 - `wallpapers.js`: the list of wallpapers the page offers.
 - `wallpapers/`: the wallpapers, their thumbnails in `thumbs/`, and `CREDITS.md`.
 - `icons/`: the suite icon at 16, 48 and 128 px.
