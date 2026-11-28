@@ -7,11 +7,12 @@ dist/**
 install-theme.ps1
 settings-snippets.json
 .gitignore
+.gitattributes
 screenshots/**
 images/screenshot-*
 .git/**
 chrome-newtab/**
 chrome-themes/**
-firefox-theme/**
 firefox-newtab/**
 firefox-theme/**
+firefox-glass-mode/**
