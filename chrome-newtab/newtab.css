@@ -65,9 +65,30 @@ body {
   margin: 0;
   color: var(--ink);
   font: 14px/1.4 "Segoe UI", Frutiger, "Myriad Pro", "Noto Sans", Roboto, system-ui, sans-serif;
-  /* newtab.js sets --wallpaper from the saved choice before first paint */
-  background: #3aa0d8 var(--wallpaper, url("wallpapers/bubbles-day.jpg")) center / cover no-repeat fixed;
+  /* newtab.js sets --wallpaper from the saved choice before first paint.
+     The picture fills the window; where the window is a different shape, the
+     part named by --wp-focus stays in view (the bottom, unless the picture
+     says otherwise in wallpapers.js). */
+  background: #3aa0d8 var(--wallpaper, url("wallpapers/bubbles-day.jpg")) var(--wp-focus, center bottom) / cover no-repeat fixed;
   overflow-x: hidden;
+}
+
+/* "Show the whole picture": the picture is fitted inside the window, and any
+   space left over shows a blurred, enlarged copy of it, so there are no bars. */
+:root[data-wallfit="whole"] body { background: #3aa0d8; }
+:root[data-wallfit="whole"] body::before,
+:root[data-wallfit="whole"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--wallpaper, url("wallpapers/bubbles-day.jpg")) center / contain no-repeat;
+}
+:root[data-wallfit="whole"] body::before {
+  background-size: cover;
+  filter: blur(32px) saturate(1.15);
+  transform: scale(1.1); /* hides the blur's soft outer edge */
 }
 
 .glass {

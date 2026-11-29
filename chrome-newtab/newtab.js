@@ -23,6 +23,7 @@ const DEFAULTS = {
   gfx: 'auto',
   tiles: 'bubble',
   cycle: true,
+  fit: 'fill', // 'fill' the window, or show the 'whole' picture with blurred sides
   clock: false,
   calendar: false,
 };
@@ -102,6 +103,8 @@ settings.wallpaper = lastWallpaper ?? DEFAULT_WALLPAPER;
 function applyWallpaper() {
   const current = wallpapers.find((wp) => wp.id === settings.wallpaper) || wallpapers[0];
   if (current) root.style.setProperty('--wallpaper', `url("wallpapers/${current.id}.jpg")`);
+  if (current && current.focus) root.style.setProperty('--wp-focus', current.focus);
+  else root.style.removeProperty('--wp-focus');
 }
 
 function setWallpaper(id) {
@@ -139,7 +142,12 @@ if (lastWallpaper === null) {
   writeStored('aero-newtab-wallpaper', (settings.wallpaper = nextShuffled(settings.wallpaper)));
 }
 
+function applyFit() {
+  root.dataset.wallfit = settings.fit === 'whole' ? 'whole' : 'fill';
+}
+
 applyWallpaper(); // before first paint, like the tier
+applyFit();
 
 // Bubble tiles bend the wallpaper behind them (Full tier only). This draws the
 // displacement map for the #bubble-lens filter: the middle of the bubble is
@@ -556,6 +564,12 @@ function initSettings() {
   const cycle = document.getElementById('wp-cycle');
   cycle.checked = settings.cycle;
   cycle.addEventListener('change', () => choose('cycle', cycle.checked));
+  const whole = document.getElementById('wp-whole');
+  whole.checked = settings.fit === 'whole';
+  whole.addEventListener('change', () => {
+    choose('fit', whole.checked ? 'whole' : 'fill');
+    applyFit();
+  });
 
   for (const [id, key] of [['show-clock', 'clock'], ['show-calendar', 'calendar']]) {
     const box = document.getElementById(id);

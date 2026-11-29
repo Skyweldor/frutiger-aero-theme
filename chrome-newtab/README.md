@@ -46,6 +46,8 @@ Site icons that are white or very pale, such as sites that switch to a white ico
 
 The **Wallpaper** setting shows a thumbnail for every wallpaper in `wallpapers/`. Click one to use it. **New wallpaper on every new tab** is on to start with. The very first tab shows the bubbles day wallpaper; after that, each new tab shows a different one at random, and every wallpaper comes up once before any comes up again. Untick it to keep the one you picked.
 
+**Fitting the window.** A wallpaper fills the whole window. When the window is a different shape from the picture, as a maximised window on a wide screen is, some of the picture has to be cut: the page keeps the bottom (the ground, the laptop, the city) and cuts sky from the top. A picture can name a different part to keep (`focus` in `wallpapers/build_page_assets.py`); Glass chess keeps the top, so the king isn't cut. Tick **Show the whole picture** to see every wallpaper uncut: it is fitted inside the window, and the space left at the sides shows a blurred copy of it.
+
 The page loads only the chosen wallpaper. Thumbnails load the first time the settings panel opens.
 
 Nine wallpapers were made for this project: bubbles, balloons and ribbons, each in a day, sunset and night version. Glass chess is a new 3D render of a picture by Asadal, credited to the original. The rest are by other people; `wallpapers/CREDITS.md` lists who made each one, its licence and where it came from, and the settings panel shows a credit line when one of them is selected.
