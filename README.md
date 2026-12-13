@@ -16,10 +16,12 @@ Glossy, sky-blue and emerald color themes inspired by the mid-2000s Frutiger Aer
 
 **From the VS Code Marketplace:** [install Frutiger Aero Glass Theme Suite](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme), or search for "Frutiger Aero" in the Extensions view. Updates install automatically.
 
+**From Open VSX** (Cursor, VSCodium and other VS Code-based editors): search for "Frutiger Aero" in the editor's Extensions view, or see the [Open VSX listing](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme).
+
 **From a GitHub release:** download the `.vsix` file from the [latest release](https://github.com/Skyweldor/frutiger-aero-theme/releases/latest), then either:
 
 - In the Extensions view, click **⋯** at the top, choose **Install from VSIX...** and pick the file, or
-- Run `code --install-extension frutiger-aero-theme-1.0.0.vsix` in a terminal.
+- Run `code --install-extension frutiger-aero-theme-1.0.1.vsix` in a terminal.
 
 The `.vsix` also works in VS Code-based editors such as Antigravity, Cursor and VSCodium.
 
@@ -30,19 +32,21 @@ Open the theme picker (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS) and choose:
 - **Frutiger Aero (Daylight Glass)**: bright cerulean, emerald and sky-blue.
 - **Frutiger Aero (Deep Aqua)**: deeper ocean and teal for long sessions.
 
+In editors that rebind those keys, such as Cursor, run **Preferences: Color Theme** from the Command Palette instead.
+
 The color themes work on their own and don't change anything else about VS Code.
 
 ## Glass mode (optional)
 
-VS Code themes can only set flat colors, so the glass effects are stylesheets injected by the free [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css) extension. This extension sets everything up for you.
+VS Code themes can only set flat colors, so the glass effects are stylesheets injected by the free [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css) extension. This extension sets everything up for you. In editors that use Open VSX, the loader comes from [its Open VSX listing](https://open-vsx.org/extension/s-h-a-d-o-w/vscode-custom-css), a fork of the same extension.
 
 1. Choose one of the Frutiger Aero color themes.
 2. Run **Frutiger Aero: Enable Glass Mode** from the Command Palette (`Ctrl+Shift+P`).
-3. Pick a mode:
+3. If the loader isn't installed yet, click **Install Loader**, then run the command again.
+4. Pick a mode:
    - **Scenic Wallpaper + Full Glass** (recommended): wallpaper behind frosted, see-through panels.
    - **Pure CSS Mesh & Orbs**: gradient hills and glass orbs, no image.
    - **Minimal Glass Chrome**: glossy tabs, headers and title bar on a plain editor.
-4. If the loader isn't installed yet, click **Install Loader**, then run the command again.
 5. Click **Apply Now**, then **fully quit and reopen** VS Code. Reloading the window isn't enough.
 
 To undo everything, run **Frutiger Aero: Disable Glass Mode**.
