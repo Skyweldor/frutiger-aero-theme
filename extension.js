@@ -8,7 +8,9 @@ const vscode = require('vscode');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const LOADER_ID = 'be5invis.vscode-custom-css';
+// The loader is published under a different ID on Open VSX (the marketplace behind
+// Cursor, VSCodium and other VS Code-based editors) than on the VS Code Marketplace.
+const LOADER_IDS = ['be5invis.vscode-custom-css', 's-h-a-d-o-w.vscode-custom-css'];
 const LOADER_APPLY_CMD = 'extension.updateCustomCSS';
 const LOADER_REMOVE_CMD = 'extension.uninstallCustomCSS';
 const GLOBAL = vscode.ConfigurationTarget.Global;
@@ -66,6 +68,12 @@ function deactivate() {}
 
 /** @param {vscode.ExtensionContext} context */
 async function enableGlass(context) {
+  // The loader registers vscode_custom_css.imports, so nothing can be written without it.
+  if (!findLoader()) {
+    await offerLoaderInstall();
+    return;
+  }
+
   const mode = await vscode.window.showQuickPick(MODES, {
     title: 'Frutiger Aero: choose a glass mode',
     placeHolder: 'Pick how much glass you want',
@@ -90,7 +98,7 @@ async function disableGlass(context) {
   await setCustomWindowControls(false);
   await context.globalState.update('glassMode', undefined);
 
-  if (!vscode.extensions.getExtension(LOADER_ID)) {
+  if (!findLoader()) {
     vscode.window.showInformationMessage('Frutiger Aero glass settings removed.');
     return;
   }
@@ -113,6 +121,7 @@ async function disableGlass(context) {
 async function refreshPathsAfterUpdate(context) {
   const mode = MODES.find((m) => m.id === context.globalState.get('glassMode'));
   if (!mode) return; // glass mode never enabled through this extension
+  if (!findLoader()) return; // loader removed since; its setting can't be written
 
   const wanted = cssUrls(context, mode);
   const current = globalValue('vscode_custom_css', 'imports') || [];
@@ -178,24 +187,40 @@ async function setCustomWindowControls(enable) {
   }
 }
 
+/** The installed loader extension, under whichever ID this editor's marketplace uses. */
+function findLoader() {
+  return LOADER_IDS.map((id) => vscode.extensions.getExtension(id)).find(Boolean);
+}
+
+async function offerLoaderInstall() {
+  const pick = await vscode.window.showInformationMessage(
+    'Frutiger Aero glass mode needs the "Custom CSS and JS Loader" extension to inject the glass into VS Code.',
+    'Install Loader'
+  );
+  if (!pick) return;
+
+  for (const id of LOADER_IDS) {
+    try {
+      await vscode.commands.executeCommand('workbench.extensions.installExtension', id);
+      vscode.window.showInformationMessage(
+        'Loader installed. Run "Frutiger Aero: Enable Glass Mode" once more to apply the glass.'
+      );
+      return;
+    } catch {
+      // Not in this editor's marketplace under this ID; try the next one.
+    }
+  }
+  vscode.window.showErrorMessage(
+    'Could not install "Custom CSS and JS Loader" automatically. Install it from the Extensions view, ' +
+      'then run "Frutiger Aero: Enable Glass Mode" again.'
+  );
+}
+
 /**
  * @param {string} message
  * @param {string} applyLabel
  */
 async function applyWithLoader(message, applyLabel) {
-  if (!vscode.extensions.getExtension(LOADER_ID)) {
-    const pick = await vscode.window.showInformationMessage(
-      `${message} The glass layer needs the "Custom CSS and JS Loader" extension to inject it into VS Code.`,
-      'Install Loader'
-    );
-    if (pick) {
-      await vscode.commands.executeCommand('workbench.extensions.installExtension', LOADER_ID);
-      vscode.window.showInformationMessage(
-        'Loader installed. Run "Frutiger Aero: Enable Glass Mode" once more to apply the glass.'
-      );
-    }
-    return;
-  }
   const pick = await vscode.window.showInformationMessage(
     `${message} Apply the glass now? Fully quit and reopen VS Code afterwards. ` +
       'VS Code may then say the installation is corrupt; that warning is expected with custom CSS.',
