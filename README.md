@@ -47,7 +47,7 @@ VS Code themes can only set flat colors, so the glass effects are stylesheets in
    - **Scenic Wallpaper + Full Glass** (recommended): wallpaper behind frosted, see-through panels.
    - **Pure CSS Mesh & Orbs**: gradient hills and glass orbs, no image.
    - **Minimal Glass Chrome**: glossy tabs, headers and title bar on a plain editor.
-5. Click **Apply Now**, then **fully quit and reopen** VS Code. Reloading the window isn't enough.
+5. Click **Apply Now**. If VS Code then asks to restart, click **Restart**; otherwise **fully quit and reopen** it yourself. Reloading the window isn't enough.
 
 To undo everything, run **Frutiger Aero: Disable Glass Mode**.
 

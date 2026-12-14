@@ -4,6 +4,7 @@
 
 - Fixed **Enable Glass Mode** failing with "vscode_custom_css.imports is not a registered configuration" when the Custom CSS and JS Loader wasn't installed yet. The command now offers to install the loader first.
 - **Install Loader** now works in Cursor, VSCodium and other editors that use Open VSX, where the loader is published under a different ID. Glass mode recognizes either one.
+- On Windows and Linux, VS Code's own "A setting has changed that requires a restart" dialog no longer comes up before **Apply Now** or **Remove Now**. It now appears once the glass is applied or removed, and its **Restart** button finishes the job.
 
 ## 1.0.0
 

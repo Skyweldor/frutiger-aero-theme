@@ -82,27 +82,26 @@ async function enableGlass(context) {
 
   await writeImports(cssUrls(context, mode));
   await setSeeThroughColors(mode.seeThroughPanels);
-  await setCustomWindowControls(true);
   await context.globalState.update('glassMode', mode.id);
 
-  await applyWithLoader(
+  const applied = await applyWithLoader(
     `Frutiger Aero "${mode.label}" is configured.`,
     'Apply Now'
   );
+  // Last, and only once the glass is in: VS Code answers this change with its own restart
+  // dialog, which would otherwise come up before Apply Now and restart without the glass.
+  if (applied) await setCustomWindowControls(true);
 }
 
 /** @param {vscode.ExtensionContext} context */
 async function disableGlass(context) {
   const remaining = await writeImports([]);
   await setSeeThroughColors(false);
-  await setCustomWindowControls(false);
   await context.globalState.update('glassMode', undefined);
 
   if (!findLoader()) {
     vscode.window.showInformationMessage('Frutiger Aero glass settings removed.');
-    return;
-  }
-  if (remaining.length === 0) {
+  } else if (remaining.length === 0) {
     const pick = await vscode.window.showInformationMessage(
       'Frutiger Aero glass settings removed. Remove the injected CSS from VS Code too? (Restart afterwards.)',
       'Remove Now'
@@ -115,6 +114,8 @@ async function disableGlass(context) {
     );
     if (pick) await vscode.commands.executeCommand(LOADER_APPLY_CMD);
   }
+  // Last, so VS Code's restart dialog for this change comes after the injected CSS is dealt with.
+  await setCustomWindowControls(false);
 }
 
 /** @param {vscode.ExtensionContext} context */
@@ -219,14 +220,18 @@ async function offerLoaderInstall() {
 /**
  * @param {string} message
  * @param {string} applyLabel
+ * @returns {Promise<boolean>} whether the user chose to apply
  */
 async function applyWithLoader(message, applyLabel) {
   const pick = await vscode.window.showInformationMessage(
-    `${message} Apply the glass now? Fully quit and reopen VS Code afterwards. ` +
-      'VS Code may then say the installation is corrupt; that warning is expected with custom CSS.',
+    `${message} Apply the glass now? Then click Restart if VS Code asks to restart, or fully quit and ` +
+      'reopen it yourself. VS Code may then say the installation is corrupt; that warning is expected ' +
+      'with custom CSS.',
     applyLabel
   );
-  if (pick) await vscode.commands.executeCommand(LOADER_APPLY_CMD);
+  if (!pick) return false;
+  await vscode.commands.executeCommand(LOADER_APPLY_CMD);
+  return true;
 }
 
 /**
