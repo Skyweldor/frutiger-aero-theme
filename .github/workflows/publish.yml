@@ -1,0 +1,59 @@
+# Publishes one .vsix to the VS Code Marketplace and Open VSX when a version tag is pushed,
+# then attaches the same file to the GitHub release.
+#
+# One-time setup (repository owner):
+# - VS Code Marketplace: on the synthcity-digilabs publisher page, add a Trusted Publishing
+#   policy for owner Skyweldor, repository frutiger-aero-theme, workflow publish.yml.
+#   No token is stored; Azure DevOps global PATs stop working in January 2027.
+# - Open VSX: add a repository secret named OVSX_PAT holding an Open VSX access token.
+#
+# Release: set "version" in package.json, commit, then push a matching tag, e.g.
+#   git tag v1.0.2 && git push origin v1.0.2
+# The Marketplace is published first; if that fails, Open VSX is not touched, so the two
+# registries never end up on different versions. A version that is already published is skipped.
+
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write # attach the .vsix to the GitHub release
+  id-token: write # trusted publishing to the VS Code Marketplace
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check the tag matches package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match package.json version $v"; exit 1; }
+
+      - name: Build the embedded wallpaper
+        run: npm run build:embed
+
+      - name: Package
+        run: npx --yes @vscode/vsce package --no-dependencies -o "frutiger-aero-theme-${GITHUB_REF_NAME#v}.vsix"
+
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --oidc --skip-duplicate --packagePath "frutiger-aero-theme-${GITHUB_REF_NAME#v}.vsix"
+
+      - name: Publish to Open VSX
+        run: npx --yes ovsx publish "frutiger-aero-theme-${GITHUB_REF_NAME#v}.vsix" --skip-duplicate
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+
+      - name: Attach the .vsix to the GitHub release
+        run: |
+          f="frutiger-aero-theme-${GITHUB_REF_NAME#v}.vsix"
+          gh release upload "$GITHUB_REF_NAME" "$f" --clobber || gh release create "$GITHUB_REF_NAME" "$f" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

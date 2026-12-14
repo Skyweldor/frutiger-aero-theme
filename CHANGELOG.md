@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: Open VSX install instructions, registry badges and a credits section.
+- Publishing: one GitHub Action now publishes each tagged release to both the VS Code Marketplace and Open VSX.
+
 ## 1.0.1
 
 - Fixed **Enable Glass Mode** failing with "vscode_custom_css.imports is not a registered configuration" when the Custom CSS and JS Loader wasn't installed yet. The command now offers to install the loader first.
