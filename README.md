@@ -1,5 +1,9 @@
 # Frutiger Aero Glass Theme Suite
 
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/synthcity-digilabs.frutiger-aero-theme?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme)
+[![Open VSX](https://img.shields.io/open-vsx/v/synthcity-digilabs/frutiger-aero-theme?label=Open%20VSX)](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme)
+[![Open VSX downloads](https://img.shields.io/open-vsx/dt/synthcity-digilabs/frutiger-aero-theme?label=Open%20VSX%20downloads)](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme)
+
 Glossy, sky-blue and emerald color themes inspired by the mid-2000s Frutiger Aero look, with an optional frosted **glass mode**: a scenic wallpaper behind see-through panels, glass tabs and headers, and an Aero-style title bar.
 
 ![Daylight Glass with Scenic Wallpaper glass mode](images/screenshot-daylight-glass.png)
@@ -16,14 +20,14 @@ Glossy, sky-blue and emerald color themes inspired by the mid-2000s Frutiger Aer
 
 **From the VS Code Marketplace:** [install Frutiger Aero Glass Theme Suite](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme), or search for "Frutiger Aero" in the Extensions view. Updates install automatically.
 
-**From Open VSX** (Cursor, VSCodium and other VS Code-based editors): search for "Frutiger Aero" in the editor's Extensions view, or see the [Open VSX listing](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme).
+**From Open VSX** (VSCodium, Cursor, Windsurf and other editors that install from Open VSX): [install Frutiger Aero Glass Theme Suite from Open VSX](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme), or search for "Frutiger Aero" in the editor's Extensions view. From a terminal: `codium --install-extension synthcity-digilabs.frutiger-aero-theme` (use your editor's own command in place of `codium`).
 
 **From a GitHub release:** download the `.vsix` file from the [latest release](https://github.com/Skyweldor/frutiger-aero-theme/releases/latest), then either:
 
 - In the Extensions view, click **⋯** at the top, choose **Install from VSIX...** and pick the file, or
 - Run `code --install-extension frutiger-aero-theme-1.0.1.vsix` in a terminal.
 
-The `.vsix` also works in VS Code-based editors such as Antigravity, Cursor and VSCodium.
+The `.vsix` works in any VS Code-based editor, including Antigravity, Cursor and VSCodium, so it's the way to go if your editor can't reach either registry.
 
 ## Color themes
 
@@ -66,6 +70,10 @@ To undo everything, run **Frutiger Aero: Disable Glass Mode**.
 - **Pages that stay mostly solid:** webview pages in the editor area, such as Markdown preview and extension details, show the theme's tinted editor color instead of full glass, because the stylesheets can't reach inside them.
 - **Claude Code tool output looks blank:** with Full Glass or Mesh & Orbs, the boxes that show a tool's input and output in the Claude Code panel can appear empty. They fade out using the sidebar color, which glass mode makes transparent. The optional [patch script](scripts/patch-claude-code-webview.js) in this repository fixes it: run `node scripts/patch-claude-code-webview.js`, then reload the window. Run it again after each Claude Code update. Minimal Glass Chrome mode isn't affected.
 
+## Credits
+
+Created by [Skyweldor](https://github.com/Skyweldor) and published by [SynthCity DigiLabs](https://www.synthcitydigilabs.com/) on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme) and [Open VSX](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme).
+
 ## License
 
-[MIT](LICENSE). Published by [SynthCity DigiLabs](https://www.synthcitydigilabs.com/).
+[MIT](LICENSE).

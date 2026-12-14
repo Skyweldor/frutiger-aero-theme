@@ -4,6 +4,10 @@
   "description": "Glossy mid-2000s Frutiger Aero color themes (Daylight Glass and Deep Aqua), with an optional one-command frosted glass mode, scenic wallpaper and Aero-style title bar.",
   "version": "1.0.1",
   "publisher": "synthcity-digilabs",
+  "author": {
+    "name": "Skyweldor",
+    "url": "https://github.com/Skyweldor"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -27,12 +31,19 @@
   ],
   "keywords": [
     "frutiger aero",
+    "frutiger",
+    "aero",
     "aero glass",
     "glass",
+    "glassmorphism",
+    "frosted glass",
     "aqua",
     "skeuomorphic",
     "glossy",
     "y2k",
+    "windows aero",
+    "vscodium",
+    "open vsx",
     "theme"
   ],
   "main": "./extension.js",
