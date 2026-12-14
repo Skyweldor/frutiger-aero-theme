@@ -1,6 +1,6 @@
 # Frutiger Aero Glass Theme Suite
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/synthcity-digilabs.frutiger-aero-theme?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme)
+[![VS Code Marketplace](https://vsmarketplacebadges.dev/version-short/synthcity-digilabs.frutiger-aero-theme.svg?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=synthcity-digilabs.frutiger-aero-theme)
 [![Open VSX](https://img.shields.io/open-vsx/v/synthcity-digilabs/frutiger-aero-theme?label=Open%20VSX)](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme)
 [![Open VSX downloads](https://img.shields.io/open-vsx/dt/synthcity-digilabs/frutiger-aero-theme?label=Open%20VSX%20downloads)](https://open-vsx.org/extension/synthcity-digilabs/frutiger-aero-theme)
 
